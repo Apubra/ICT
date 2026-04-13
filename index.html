@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICT-এর ছেলেকে দেওয়া ভাষণ — একটি গভীর বিশ্লেষণ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --cream: #f5f0e8;
+    --gold: #c8932a;
+    --gold-light: #e8b84b;
+    --rust: #9e3b1a;
+    --sage: #4a5e4a;
+    --warm-gray: #8a7d6b;
+    --paper: #faf6ee;
+    --accent-line: #c8932a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 18px;
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* Header */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--rust), var(--gold));
+  }
+
+  header::after {
+    content: 'ICT';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: -5px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .header-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 4px 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    max-width: 800px;
+    margin-bottom: 1rem;
+  }
+
+  header h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .header-meta span::before {
+    content: '— ';
+    color: var(--gold);
+  }
+
+  /* Main layout */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Intro section */
+  .intro {
+    padding: 4rem 0 2rem;
+    position: relative;
+  }
+
+  .intro-text {
+    font-size: 1.25rem;
+    line-height: 2;
+    color: #2d2416;
+    border-left: 3px solid var(--gold);
+    padding-left: 2rem;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2.5rem 3rem;
+    margin: 3rem -2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pull-quote::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: var(--gold);
+    position: absolute;
+    top: -1rem;
+    left: 1.5rem;
+    line-height: 1;
+    opacity: 0.6;
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pull-quote cite {
+    display: block;
+    margin-top: 1rem;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.85rem;
+    font-style: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* Section styling */
+  .section {
+    padding: 3.5rem 0;
+    border-bottom: 1px solid rgba(200, 147, 42, 0.2);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(200, 147, 42, 0.15);
+    line-height: 1;
+    margin-bottom: -1rem;
+    display: block;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+    position: relative;
+  }
+
+  .section h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--gold);
+    margin-top: 0.6rem;
+  }
+
+  .section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--rust);
+    margin: 2rem 0 0.8rem;
+    font-style: italic;
+  }
+
+  .section p {
+    margin-bottom: 1.2rem;
+    color: #2d2416;
+    font-weight: 400;
+  }
+
+  /* Highlight box */
+  .highlight-box {
+    background: var(--paper);
+    border: 1px solid rgba(200, 147, 42, 0.3);
+    border-left: 4px solid var(--gold);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    position: relative;
+  }
+
+  .highlight-box .label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .highlight-box p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  /* Key lessons list */
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  @media (max-width: 640px) {
+    .lessons-grid { grid-template-columns: 1fr; }
+    .pull-quote { margin: 3rem -1rem; padding: 2rem 1.5rem; }
+  }
+
+  .lesson-card {
+    background: var(--paper);
+    padding: 1.5rem;
+    border-top: 3px solid var(--gold);
+    position: relative;
+  }
+
+  .lesson-card .icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .lesson-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+
+  .lesson-card p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: var(--warm-gray);
+    line-height: 1.6;
+  }
+
+  /* Stats/highlight numbers */
+  .stat-row {
+    display: flex;
+    gap: 0;
+    margin: 2.5rem 0;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  .stat-item {
+    flex: 1;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    color: var(--cream);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-item .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-item small {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: var(--warm-gray);
+    text-transform: uppercase;
+  }
+
+  /* Journal steps */
+  .steps {
+    counter-reset: steps;
+    margin: 2rem 0;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    counter-increment: steps;
+    width: 40px;
+    height: 40px;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .step-content h4 {
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+  }
+
+  .step-content p {
+    font-size: 0.95rem;
+    margin: 0;
+    color: var(--warm-gray);
+  }
+
+  /* Conclusion */
+  .conclusion {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 4rem 2rem;
+    margin-top: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .conclusion::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rust), var(--gold), var(--rust));
+  }
+
+  .conclusion h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .conclusion p {
+    color: rgba(245, 240, 232, 0.85);
+    max-width: 700px;
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+  }
+
+  /* Footer */
+  footer {
+    background: #0d0b06;
+    color: var(--warm-gray);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  footer span { color: var(--gold); }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  /* Fade in animation */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section {
+    animation: fadeUp 0.6s ease forwards;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="header-tag">ট্রেডিং মানসিকতা · বিশেষ প্রতিবেদন</span>
+    <h1>বাবার সেই <span>একটি প্রশ্ন</span> যা সব বদলে দিল</h1>
+    <p style="color: rgba(245,240,232,0.6); font-size: 1rem; max-width: 600px; margin-top: 1rem; line-height: 1.7;">ICT-এর ছেলেকে দেওয়া ভাষণ — ট্রেডিং, জীবন ও মানসিক শক্তির এক অসাধারণ পাঠ</p>
+    <div class="header-meta">
+      <span>ICT — Inner Circle Trader</span>
+      <span>ট্রেডিং ও মাইন্ডসেট</span>
+      <span>বিস্তারিত বিশ্লেষণ</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="container">
+
+  <!-- Intro -->
+  <div class="intro">
+    <p class="intro-text">
+      একজন বাবা তাঁর ছেলেকে একটি প্রশ্ন করলেন। সেই প্রশ্নটি শুধু ছেলের জীবনই বদলে দেয়নি — লক্ষ লক্ষ তরুণ ট্রেডারের চোখ খুলে দিয়েছে। ICT, যিনি Inner Circle Trader নামে পরিচিত, তাঁর এই ভাষণটি শুধু ট্রেডিংয়ের কৌশল নয়, এটি জীবনের গভীর দর্শন।
+    </p>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section">
+    <span class="section-number">০১</span>
+    <h2>সেই রাতের গল্প — যখন সব কিছু পরিষ্কার হয়ে গেল</h2>
+
+    <p>রাতটা ছিল সাধারণ, কিন্তু মুহূর্তটা ছিল অসাধারণ। ICT তাঁর ছেলের সামনে দাঁড়িয়ে একটি সহজ প্রশ্ন করলেন — "সারা সপ্তাহ কফি শপে কাজ করে যা আয় করো, সেটা তুমি একটাই ট্রেডিং কন্ট্র্যাক্টে এক দিনেই করে ফেললে — এখন কেমন লাগছে?"</p>
+
+    <p>কফি শপে কাজ করা মানে ছিল প্রতিদিন অপরিচিত, অহংকারী মানুষদের মুখের ওপর হাসি রেখে সেবা করা। যারা মনে করত কর্মচারীরা তাদের চেয়ে ছোট। যারা তাকে দরজার পাটির মতো ব্যবহার করত।</p>
+
+    <div class="highlight-box">
+      <span class="label">ছেলের উত্তর</span>
+      <p>"বাবা, আমি সময় নষ্ট করছিলাম। আমি সময় নষ্ট করছিলাম এই কাজ করে।"</p>
+    </div>
+
+    <p>এই কথাটুকুই ছিল সেই বাবার সারা বছরের লক্ষ্য। তিনি চাননি ছেলেকে বলতে — "চাকরি ছেড়ে দাও।" তিনি চেয়েছিলেন ছেলে নিজেই অনুভব করুক, নিজেই বুঝুক — সে আরও বড় কিছুর জন্য জন্মেছে।</p>
+
+    <p>এটাই হলো সত্যিকারের শিক্ষা — যা বলে দিতে হয় না, অনুভব করতে হয়।</p>
+  </div>
+
+  <!-- Pull quote -->
+  <div class="pull-quote">
+    <p>পৃথিবী তোমাকে কিছুই দেবে না। তোমাকে নিজেই বের হয়ে সেটা নিয়ে আসতে হবে — শক্তি দিয়ে, মেধা দিয়ে, অদম্য ইচ্ছাশক্তি দিয়ে।</p>
+    <cite>— ICT, Inner Circle Trader</cite>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section">
+    <span class="section-number">০২</span>
+    <h2>কলেজ কি সবার জন্য? — একটি সাহসী প্রশ্ন</h2>
+
+    <p>ICT-এর ছেলে কলেজে যায়নি। সমাজ বলে, কলেজ না গেলে ভবিষ্যৎ নেই। কিন্তু ICT বলেন অন্য কথা — কলেজ কিছু মানুষের জন্য দুর্দান্ত। কিন্তু সবার জন্য নয়।</p>
+
+    <p>আমাদের সমাজ একটি নির্দিষ্ট ছাঁচে মানুষ তৈরি করতে চায়। স্কুল → কলেজ → চাকরি। এই পথেই যে সাফল্য আসবে, এটা একটা মিথ। বাস্তবে, অনেক সফল উদ্যোক্তা, ট্রেডার, ব্যবসায়ী আছেন যারা প্রচলিত পথে হাঁটেননি।</p>
+
+    <h3>তাহলে কার জন্য কলেজ নয়?</h3>
+    <p>যে মানুষটি নিজের পথ তৈরি করতে চায়। যে কারো অধীনে থাকতে রাজি নয়। যে সৃষ্টি করতে চায়, সেবা করতে চায় না। যে নিজের নিয়মে খেলতে চায়।</p>
+
+    <div class="stat-row">
+      <div class="stat-item">
+        <span class="big">১ দিন</span>
+        <small>বনাম সারা সপ্তাহ</small>
+      </div>
+      <div class="stat-item">
+        <span class="big">১টি</span>
+        <small>কন্ট্র্যাক্ট, সব আয়</small>
+      </div>
+      <div class="stat-item">
+        <span class="big">∞</span>
+        <small>সম্ভাবনা যদি বিশ্বাস থাকে</small>
+      </div>
+    </div>
+
+    <p>ICT স্পষ্ট করে বলেন — তুমি যদি এই কথাগুলো মনোযোগ দিয়ে পড়ছ বা শুনছ, তাহলে তুমি সেই ব্যক্তি নও যে সারাজীবন অন্যের নির্দেশে চলবে। তুমি সেই ব্যক্তি যে বাইরে যাবে এবং নিজের পথ তৈরি করবে।</p>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section">
+    <span class="section-number">০৩</span>
+    <h2>ভয় — একটি মিথ্যে গল্প যা মাথা বানিয়েছে</h2>
+
+    <p>"What if I fail?" — এই প্রশ্নটি কোটি কোটি মানুষকে থামিয়ে রেখেছে। ICT এই ভয়কে ব্যাখ্যা করেন এমনভাবে যা চোখ খুলে দেয়।</p>
+
+    <p>তিনি বলেন — "ব্যর্থতার ভয়টাকে সংজ্ঞায়িত করো। এটা দেখতে কেমন? এর কি স্বাদ আছে? গন্ধ আছে? ছুঁয়ে দেখা যায়?"</p>
+
+    <div class="highlight-box">
+      <span class="label">ICT-এর দর্শন</span>
+      <p>না। ব্যর্থতার ভয় বাস্তব নয়। এটা শুধুমাত্র একটি আবেগীয় চিন্তা — নেতিবাচক "what if" এর প্রতিক্রিয়া। যে জিনিস কখনো ঘটেনি, তার জন্য তুমি কতটা শক্তি নষ্ট করছ?</p>
+    </div>
+
+    <h3>এই সপ্তাহে কতটা সময় গেল অকারণ দুশ্চিন্তায়?</h3>
+    <p>তুমি কি এই সপ্তাহে এমন কিছু নিয়ে উদ্বিগ্ন ছিলে যা শেষ পর্যন্ত হয়নি? সেই সময়টা, সেই শক্তিটা যদি ইতিবাচক কাজে ব্যয় করতে — কতটা এগিয়ে যেতে পারতে?</p>
+
+    <p>ICT-এর বার্তা সহজ: বাধাগুলো আসলে ভ্রম। যখন তুমি সেগুলোকে চিহ্নিত করো এবং সরাসরি মোকাবেলা করো, সেগুলো গলে যায়। কারণ এগুলো কখনো কংক্রিটের মতো শক্ত ছিল না — এগুলো ছিল তোমার মাথার ভেতরের ধোঁয়া।</p>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section">
+    <span class="section-number">০৪</span>
+    <h2>ছোট ছোট ক্ষতি — সাফল্যের সবচেয়ে দ্রুত পথ</h2>
+
+    <p>ICT বলেন একটি বিপ্লবী কথা: "ভয় পেলে যাও এবং হারো। কিন্তু ছোট পরিসরে।"</p>
+
+    <p>এটা কি পরাজয়ের উপদেশ? না। এটা হলো বুদ্ধিমানের সাথে শেখার কৌশল। একটি বড় ব্যর্থতা মানুষকে ভেঙে দেয়। কিন্তু ছোট ছোট ক্ষতি — যেগুলো থেকে সামলে উঠতে পারো — সেগুলো তোমাকে শেখায়, শক্তিশালী করে।</p>
+
+    <h3>জার্নাল করার বিধি</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">১</div>
+        <div class="step-content">
+          <h4>ট্রেডের আগে লেখো</h4>
+          <p>চার্টে কী দেখছিলে, কী আশা করছিলে, কেন এই ট্রেড নিচ্ছ।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">২</div>
+        <div class="step-content">
+          <h4>সেই মুহূর্তের অনুভূতি লেখো</h4>
+          <p>ভয় ছিল? উত্তেজনা ছিল? তাড়াহুড়া ছিল? সৎভাবে লেখো।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">৩</div>
+        <div class="step-content">
+          <h4>ফলাফলের পর লেখো</h4>
+          <p>এখন কেমন লাগছে? কোথায় ভুল হলো? কী শিখলে?</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">৪</div>
+        <div class="step-content">
+          <h4>প্যাটার্ন খোঁজো</h4>
+          <p>বারবার একই ভুল হচ্ছে? সেটাই তোমার মূল সমস্যা। সেটাকে চেনো।</p>
+        </div>
+      </div>
+    </div>
+
+    <p>বেশিরভাগ ক্ষেত্রে যে সমস্যাটা বেরিয়ে আসে সেটা হলো — <strong>Impulsiveness</strong> বা তাড়াহুড়া। সমাধান? একটি কঠোর পরিকল্পনা। নির্দিষ্ট সময়ে, নির্দিষ্ট সংকেত দেখলেই ট্রেড। নইলে না।</p>
+  </div>
+
+  <!-- Section 5 -->
+  <div class="section">
+    <span class="section-number">০৫</span>
+    <h2>১০০ ডলারে সাম্রাজ্য — বাস্তবতার আয়না</h2>
+
+    <p>ICT এখানে একটি কঠিন সত্য বলেন যা অনেকে শুনতে চায় না। অনেকে ভাবে ১০০ ডলার দিয়ে ট্রেডিং শুরু করে কোটিপতি হয়ে যাবে। ICT বলেন — এই চিন্তাটা বাস্তবসম্মত নয়।</p>
+
+    <p>সমস্যা হলো, এটা করতে গিয়ে অনেকে over-leverage করে, stop loss ছাড়া ট্রেড করে, এবং শেষে এটাকে ট্রেডিং মনে করে — কিন্তু আসলে এটা হয়ে যায় জুয়া।</p>
+
+    <div class="highlight-box">
+      <span class="label">জুয়া বনাম ট্রেডিং</span>
+      <p>লটারির টিকিট কাটা এবং স্ক্র্যাচ করা — সেখানে কোনো দক্ষতা নেই, শুধু ভাগ্য। ICT যা শেখান তার সাথে এর কোনো সম্পর্ক নেই। সত্যিকারের ট্রেডিং হলো দক্ষতা, কৌশল, ধৈর্য এবং মানসিক নিয়ন্ত্রণের খেলা।</p>
+    </div>
+
+    <h3>তাহলে কীভাবে শুরু করবে?</h3>
+    <p>সবচেয়ে ছোট সাইজ দিয়ে। এক মাইক্রো লট। ডেমো অ্যাকাউন্ট। ফলাফল নিয়ে নয়, প্রক্রিয়া নিয়ে মনোযোগ দাও। সঠিক মানসিকতা ছাড়া বড় অ্যাকাউন্টেও জেতা সম্ভব নয়।</p>
+  </div>
+
+  <!-- Section 6 -->
+  <div class="section">
+    <span class="section-number">০৬</span>
+    <h2>জার্নাল — তোমার গোপন অস্ত্র ও নিরাপদ আশ্রয়</h2>
+
+    <p>ICT জার্নালকে বলেন "Fortress of Solitude" — একাকীত্বের দুর্গ। এমন একটি জায়গা যেখানে কেউ তোমাকে বিচার করবে না, হাসবে না, আঘাত করবে না।</p>
+
+    <p>তুমি হয়তো সরাসরি বলতে পারবে না যে তুমি ভয় পাচ্ছ। কিন্তু জার্নালে লিখতে পারবে। এবং সেখানেই ঘটবে আসল পরিবর্তন।</p>
+
+    <div class="lessons-grid">
+      <div class="lesson-card">
+        <span class="icon">📖</span>
+        <h4>লেখো এবং পড়ো</h4>
+        <p>শুধু লিখে রাখলে হবে না। নিয়মিত পড়তে হবে। তোমার নিজের বিকাশ নিজেই দেখবে।</p>
+      </div>
+      <div class="lesson-card">
+        <span class="icon">🌱</span>
+        <h4>শিশুর মতো লালন করো</h4>
+        <p>তোমার ট্রেডার সত্তা এখন শিশু। তাকে সঠিক খাবার দাও, ভুল তথ্য থেকে রক্ষা করো।</p>
+      </div>
+      <div class="lesson-card">
+        <span class="icon">🔍</span>
+        <h4>নেতিবাচকতাকে চেনো</h4>
+        <p>তোমার দুর্বলতা লুকিয়ে রাখলে বাড়বে। মুখোমুখি হলে গলে যাবে।</p>
+      </div>
+      <div class="lesson-card">
+        <span class="icon">💪</span>
+        <h4>মনস্তাত্ত্বিক দানব গড়ো</h4>
+        <p>প্রতিটি নেতিবাচক চিন্তাকে হজম করে জার্নালের পাতায় একটি শক্তিশালী মানসিকতা তৈরি হয়।</p>
+      </div>
+    </div>
+
+    <p>ICT বলেন, যারা জার্নালিং-এর বিরুদ্ধে কথা বলে — তারা নিজেরাই সফল নয়। তারা জানে না কীভাবে ধারাবাহিকভাবে ট্রেড করতে হয়। এবং এমন মানুষের উপদেশ থেকে দূরে থাকাই ভালো।</p>
+  </div>
+
+  <!-- Key Lessons Summary -->
+  <div class="section">
+    <span class="section-number">০৭</span>
+    <h2>মূল শিক্ষাগুলো — এক নজরে</h2>
+
+    <div class="divider">✦</div>
+
+    <p>এই ভাষণ থেকে যে জীবনদর্শন বের হয়ে আসে তা শুধু ট্রেডিংয়ের জন্য নয় — জীবনের যেকোনো ক্ষেত্রে প্রযোজ্য:</p>
+
+    <div class="lessons-grid">
+      <div class="lesson-card">
+        <span class="icon">🎯</span>
+        <h4>নিজেকে চেনো</h4>
+        <p>তোমার ভয়, দুর্বলতা, এবং নেতিবাচক চিন্তার প্যাটার্ন চিহ্নিত করো। সেগুলো থেকে পালিও না।</p>
+      </div>
+      <div class="lesson-card">
+        <span class="icon">🚀</span>
+        <h4>ছোট থেকে শুরু করো</h4>
+        <p>বড় স্বপ্ন দেখো, কিন্তু শুরু করো একদম ছোট পরিসরে। প্রক্রিয়াকে সম্মান করো।</p>
+      </div>
+      <div class="lesson-card">
+        <span class="icon">🧠</span>
+        <h4>মানসিকতাই সব</h4>
+        <p>তুমি যা ভাবো তাই ঘটবে। ভয় নিয়ে ট্রেড করলে ব্যর্থতাই পাবে।</p>
+      </div>
+      <div class="lesson-card">
+        <span class="icon">📝</span>
+        <h4>জার্নাল করো</h4>
+        <p>প্রতিটি ট্রেড, প্রতিটি অনুভূতি, প্রতিটি শিক্ষা লিখে রাখো এবং নিয়মিত পড়ো।</p>
+      </div>
+      <div class="lesson-card">
+        <span class="icon">⚡</span>
+        <h4>পরিকল্পনা মানো</h4>
+        <p>তাড়াহুড়া করো না। নির্দিষ্ট নিয়ম না মিললে হাত গুটিয়ে রাখো।</p>
+      </div>
+      <div class="lesson-card">
+        <span class="icon">🌍</span>
+        <h4>পৃথিবী কিছু দেবে না</h4>
+        <p>অপেক্ষা করলে কিছুই পাবে না। নিজেই বের হয়ে সুযোগ তৈরি করতে হবে।</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<!-- Conclusion -->
+<div class="conclusion">
+  <div class="container">
+    <h2>উপসংহার — এটা শুধু ট্রেডিং নয়, এটা জীবনদর্শন</h2>
+    <p>ICT-এর এই ভাষণ শুনতে কড়া, ভাষা রুক্ষ, কিন্তু ভেতরে আছে অপরিসীম ভালোবাসা — একজন বাবার তাঁর ছেলের প্রতি, একজন মেন্টরের তাঁর ছাত্রদের প্রতি।</p>
+    <p>তিনি চান তুমি মুক্ত হও। চাকরির শৃঙ্খল থেকে, অন্যের নিয়ন্ত্রণ থেকে, সবচেয়ে বড় কথা — নিজের মাথার ভেতরের ভয় থেকে।</p>
+    <p>সেই কফি শপের ছেলেটি আজ বুঝে গেছে — সে সময় নষ্ট করছিল। এখন সে জানে কোথায় তার সময় এবং শক্তি দেওয়া উচিত।</p>
+    <p style="color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic; margin-top: 1.5rem;">তুমিও কি জানো?</p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <span>ICT — Inner Circle Trader</span> · ট্রেডিং মাইন্ডসেট বিশ্লেষণ · সকল অধিকার সংরক্ষিত
+</footer>
+
+</body>
+</html>
